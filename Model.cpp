@@ -25,9 +25,10 @@ double optimize(int nTourists) {
 
 //KG
 const double AIR_POLLUTION_PER_CAPITA=421.3;
-const double WASTE_PER_CAPITA=0;
+//4.9 lbs  per person per day = 2.2226
+const double WASTE_PER_CAPITA=2.2226;
 const double WATER_USAGE_PER_CAPITA=400;
-const double MAX_WASTE=1;
+const double MAX_WASTE=6000000;
 //12445000 L is the max water usage
 //30,000 is Juneau's population
 const double MAX_WATER_USAGE=12445000;
@@ -63,7 +64,7 @@ int main() {
 //Main Loop until 30,000 tourists
 for (int i=0;i<=AVG_TOURISTS;i++) {
 double profit = optimize(i);
-double enviromentalIndex = 2 + (-pollutionNorm(i)) + (-wasteNorm(i)) + (-waterNorm(i));
+double enviromentalIndex = 3 + (-pollutionNorm(i)) + (-wasteNorm(i)) + (-waterNorm(i));
 double satisfactionIndex = (i/AVG_TOURISTS) + civSatisfaction(i);
 double minimumIndex = min(enviromentalIndex/3.0,satisfactionIndex/2.0);
 if (minimumIndex>bestIndex) {
