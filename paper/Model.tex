@@ -30,19 +30,30 @@ $S = (c + s)/2$
 $w = \frac{T * \text{waste per capita}}{\text{Maximum waste}}$
 $f = \frac{(T * \text{water usage per tourist}) + (\text{Population of Jeaneu} * \text{water usage per civillian})}{\text{Maximum water produced}} = \frac{(T*400) + (30,000 * 383)}{12,445,000}$
 $p = \frac{(T * \text{CO2 emissions per capita})}{\text{Maximum CO2 emissions}} = \frac{T*421.3}{291,340,000,000}$
-$c = \frac{T}{Maximum number of tourists}$
+$c = \frac{T}{\text{Maximum number of tourists}}$
+
+\qquad The number of tourists is the independent variable which we are trying to change in the primary model, to optimize the main dependent variables of sustainability.
+We optimize the sustainability indices by using maximini - maximizing the minimum index. Maximini is used as the total sustainability is not the primary objective - the primary objective is to
+ensure that \textbf{both} the dissatisfaction and enviromental damage are minimized in order to achieve sustainable tourism. By maximizing the smaller of these two, we ensure that both 
+indices are acceptable, not just one index becoming more important and completely outweighing the other.
+
+\qquad After optimizing for the optimal number of tourists to maximize the minimum index, we then use the secondary model to calculate what changes the government can make to achieve said optimal number, by creating 
+a cap on the number of daily visitors and additional fees to economically discourage tourism via taxes and visitor fees.
 
 
 \subsubsection{Secondary Model}
 
-\qquad In the second half of our model, 
+\qquad In the secondary model, we calculate what the government should do in order to achieve the optimal number of tourists for sustainability by deriving a general formula.
+In the process, revenue is also optimized for this specific number of tourists. It's important to note that this model is another optimization on top of
+the primary model, so sustainability is always optimized first before using the secondary model. The emphasis is placed on sustainability, not revenue, but revenue is also something that needs to be optimized.
+
 
 
 \subsubsection{Submodels}
 
 \qquad Specifically for local dissatisfaction, a more complex model was used as the relationship between 
 
-\qquad In order to model how tourism decreases as prices increase
+\qquad In order to model how tourism decreases as prices increase, 
 
 
 
