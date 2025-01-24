@@ -66,12 +66,12 @@ double profit = optimize(i);
 double enviromentalIndex = 2 + (-pollutionNorm(i)) + (-wasteNorm(i)) + (-waterNorm(i));
 double satisfactionIndex = (i/AVG_TOURISTS) + civSatisfaction(i);
 double minimumIndex = min(enviromentalIndex/3.0,satisfactionIndex/2.0);
-cout << enviromentalIndex <<" " << satisfactionIndex<<endl;
 if (minimumIndex>bestIndex) {
 bestIndex=minimumIndex;
+cout << enviromentalIndex << " " << satisfactionIndex << endl;
 bestTourists=i;
 }
 }
-cout << "Tourists: " << bestTourists << " Raise Prices: " << optimize(bestTourists) << " Revenue: " << (PRICE_PER_PERSON+optimize(bestTourists))*bestTourists << " Best Index: " << bestIndex<< endl;
+cout << "Tourists: " << bestTourists << " Percent increase: "  << optimize(bestIndex)/PRICE_PER_PERSON <<" Raise Prices: " << optimize(bestTourists) << " Revenue: " << (PRICE_PER_PERSON+optimize(bestTourists))*bestTourists << " Best Index: " << bestIndex<< endl;
 }
 
