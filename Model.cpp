@@ -23,7 +23,8 @@ double optimize(int nTourists) {
     return absolutePriceIncrease;
 }
 
-const double AIR_POLLUTION_PER_CAPITA=0;
+//KG
+const double AIR_POLLUTION_PER_CAPITA=421.3;
 const double WASTE_PER_CAPITA=0;
 const double WATER_USAGE_PER_CAPITA=400;
 const double MAX_WASTE=1;
@@ -32,7 +33,9 @@ const double MAX_WASTE=1;
 const double MAX_WATER_USAGE=12445000;
 const double JUNEAU_POP=30000;
 const double CIV_WATER_PER_CAPITA=383.0;
-const double MAX_AIR_POLLUTION=1;
+//KG
+//calculated using air pressure of Juneau to calculated total mass of air * 0.5% for co2 toxicity
+const double MAX_AIR_POLLUTION=2.9134e11;
 double wasteNorm(int nTourists) {
 return WASTE_PER_CAPITA*nTourists/(MAX_WASTE);
 }
@@ -60,7 +63,7 @@ int main() {
 //Main Loop until 30,000 tourists
 for (int i=0;i<=AVG_TOURISTS;i++) {
 double profit = optimize(i);
-double enviromentalIndex = 1 + (-pollutionNorm(i)) + (-wasteNorm(i)) + (-waterNorm(i));
+double enviromentalIndex = 2 + (-pollutionNorm(i)) + (-wasteNorm(i)) + (-waterNorm(i));
 double satisfactionIndex = (i/AVG_TOURISTS) + civSatisfaction(i);
 double minimumIndex = min(enviromentalIndex/3.0,satisfactionIndex/2.0);
 cout << enviromentalIndex <<" " << satisfactionIndex<<endl;
