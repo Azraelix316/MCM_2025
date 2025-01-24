@@ -1,0 +1,50 @@
+\begin{document}
+\section{Model Design}
+
+\subsection{Model Structure}
+
+\qquad The model we designed is meant to optimize two major parameters: the number of tourists, and the additional fees a government can set. 
+This is because the satisfaction and enviromental indices, which are the key dependent variables to optimize, depend solely on the number of tourists that place additional strain 
+on Jeaneu. The satisfaction and enviromental indices are critical, as they will determine if tourism is sustainable in Jeaneu, which is the main goal of the entire model. 
+As such, the model is split into two parts: one to optimize the sustainability, which is our priority, and another to optimize the profits as a secondary motivation.
+
+\subsubsection{Primary Model}
+\qquad Our model aims to first ensure maximum sustainability, and optimizes the number of tourists such that 
+the dissatisfaction of beneficary businesses and other locals and enviromental damage are minimized. These are
+quantified using a variety of factors for each. For satisfaction, the number of additional consumers (tourists) and 
+the dissatisfaction of locals (modeled using surveys) are used to form the $S$, the satisfaction index. For the enviromental damage, three factors - pollution, water, and waste - are used to form $E$, the enviromental index. 
+
+\qquad In the first half of our model, we define the minimum and maximum values of each factor (see Section 5: Variables). This allows us to normalize each factor, allowing us to accurately combine them in a way such that they 
+have all factors represented equally in each index. The sign of the ranges reflect the negativity or positivity of each variable. Dissatisfaction, pollution, water, and waste
+are normalized to a range of 0 to -1, as these variables have a negative effect on the sustainability of tourism in Jeaneu. However, the number of additional consumers is normalized to a range of 0 to +1, 
+as in order for the local economy to stay stable and the tourism industry to maintain economic support, tourism must be able to bring in additional consumers. In this instance, more tourists causes a positive change.
+
+\qquad After normalization, the normalized values of each variable is summed to form the satisfaction and enviromental indices. For the enviromental index, 
+notice that as pollution, waste, and freshwater usage increases, the enviromental index decreases, reflecting how as these factors get worse, the enviromental damage accumalates and the enviroment suffers. Additionally, both indices are 
+normalized again in order to show that both of them are equally important.
+$E = 1 + (p + w + f)/3$
+$S = (c + s)/2$
+
+\qquad By substituing in each variable's definition, it is clear that the number of tourists is the primary independent variable.
+
+$w = \frac{(T * waste per capita)}{Maximum waste}$
+$f = \frac{(T * water usage per tourist) + (Population of Jeaneu * water usage per civillian)}{Maximum water produced} = \frac{(T*400) + (30,000 * 383)}{12,445,000}$
+$p = \frac{(T * CO{2} emissions per capita)}{Maximum CO[2] emissions} = \frac{T*421.3}{291,340,000,000}$
+$c = \frac{T}{Maximum number of tourists}$
+$E = $
+
+
+\subsubsection{Secondary Model}
+
+\qquad In the second half of our model, 
+
+
+\subsubsection{Submodels}
+
+\qquad Specifically for local dissatisfaction, a more complex model was used as the relationship between 
+
+\qquad In order to model how tourism decreases as prices increase
+
+
+
+\end{document}
