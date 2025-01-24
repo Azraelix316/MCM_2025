@@ -28,7 +28,7 @@ const double AIR_POLLUTION_PER_CAPITA=421.3;
 //4.9 lbs  per person per day = 2.2226
 const double WASTE_PER_CAPITA=2.2226;
 const double WATER_USAGE_PER_CAPITA=400;
-const double MAX_WASTE=6000000;
+const double MAX_WASTE=600;
 //12445000 L is the max water usage
 //30,000 is Juneau's population
 const double MAX_WATER_USAGE=12445000;
@@ -73,6 +73,6 @@ cout << enviromentalIndex << " " << satisfactionIndex << endl;
 bestTourists=i;
 }
 }
-cout << "Tourists: " << bestTourists << " Percent increase: "  << optimize(bestIndex)/PRICE_PER_PERSON <<" Raise Prices: " << optimize(bestTourists) << " Revenue: " << (PRICE_PER_PERSON+optimize(bestTourists))*bestTourists << " Best Index: " << bestIndex<< endl;
+cout << "Tourists: " << bestTourists << " Percent increase: "  << optimize(bestTourists)/PRICE_PER_PERSON <<" Raise Prices: " << optimize(bestTourists) << " Revenue: " << (PRICE_PER_PERSON+optimize(bestTourists))*bestTourists << " Best Index: " << bestIndex<< endl;
 }
 
