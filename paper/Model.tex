@@ -1,60 +1,88 @@
+\documentclass{article}
+
+
 \begin{document}
+
+\newcommand{\trash}{\frac{N * 4.9}{6,000,000}}
+\newcommand{\water}{\frac{(N*400) + (30,000 * 383)}{12,445,000}}
+\newcommand{\pollution}{\frac{N*421.3}{291,340,000,000}}
+\newcommand{\money}{\frac{N}{4383}}
+\newcommand{\civSatis}{-0.00000342*N^2 + 0.0206*N + 1.2992}
+
 \section{Model Design}
 
-\subsection{Model Structure}
-
 \qquad The model we designed is meant to optimize two major parameters: the number of tourists, and the additional fees a government can set. 
-This is because the satisfaction and enviromental indices, which are the key dependent variables to optimize, depend solely on the number of tourists that place additional strain 
-on Jeaneu. The satisfaction and enviromental indices are critical, as they will determine if tourism is sustainable in Jeaneu, which is the main goal of the entire model. 
+This is because the satisfaction and environmental indices, which are the key dependent variables to optimize, depend solely on the number of tourists that place additional strain 
+on Jeaneu. The satisfaction and environmental indices are critical, as they will determine if tourism is sustainable in Jeaneu, which is the main goal of the entire model. 
 As such, the model is split into two parts: one to optimize the sustainability, which is our priority, and another to optimize the profits as a secondary motivation.
 
-\subsubsection{Primary Model}
+\subsection{Primary Model}
 \qquad Our model aims to first ensure maximum sustainability, and optimizes the number of tourists such that 
-the dissatisfaction of beneficary businesses and other locals and enviromental damage are minimized. These are
+the dissatisfaction of beneficiary businesses and other locals and environmental damage are minimized. These are
 quantified using a variety of factors for each. For satisfaction, the number of additional consumers (tourists) and 
-the dissatisfaction of locals (modeled using surveys) are used to form the $S$, the satisfaction index. For the enviromental damage, three factors - pollution, water, and waste - are used to form $E$, the enviromental index. 
+the dissatisfaction of locals (modeled using surveys) are used to form the $S$, the satisfaction index. For the environmental damage, three factors - pollution, water, and waste - are used to form $E$, the environmental index. 
 
-\qquad In the first half of our model, we define the minimum and maximum values of each factor (see Section 5: Variables). This allows us to normalize each factor, allowing us to accurately combine them in a way such that they 
+\qquad In the first half of our model, we define the minimum and maximum values of each factor (see Section 2: Variables and Definitions). This allows us to normalize each factor, allowing us to accurately combine them in a way such that they 
 have all factors represented equally in each index. The sign of the ranges reflect the negativity or positivity of each variable. Dissatisfaction, pollution, water, and waste
 are normalized to a range of 0 to -1, as these variables have a negative effect on the sustainability of tourism in Jeaneu. However, the number of additional consumers is normalized to a range of 0 to +1, 
 as in order for the local economy to stay stable and the tourism industry to maintain economic support, tourism must be able to bring in additional consumers. In this instance, more tourists causes a positive change.
 
-\qquad After normalization, the normalized values of each variable is summed to form the satisfaction and enviromental indices. For the enviromental index, 
-notice that as pollution, waste, and freshwater usage increases, the enviromental index decreases, reflecting how as these factors get worse, the enviromental damage accumalates and the enviroment suffers. Additionally, both indices are 
-normalized again in order to show that both of them are equally important.
-$E = 1 + (p + w + f)/3$
-$S = (c + s)/2$
-
-\qquad By substituing in each variable's definition, it is clear that the number of tourists is the primary independent variable.
-
-$w = \frac{T * \text{waste per capita}}{\text{Maximum waste}}$
-$f = \frac{(T * \text{water usage per tourist}) + (\text{Population of Jeaneu} * \text{water usage per civillian})}{\text{Maximum water produced}} = \frac{(T*400) + (30,000 * 383)}{12,445,000}$
-$p = \frac{(T * \text{CO2 emissions per capita})}{\text{Maximum CO2 emissions}} = \frac{T*421.3}{291,340,000,000}$
-$c = \frac{T}{\text{Maximum number of tourists}}$
 
 \qquad The number of tourists is the independent variable which we are trying to change in the primary model, to optimize the main dependent variables of sustainability.
-We optimize the sustainability indices by using maximini - maximizing the minimum index. Maximini is used as the total sustainability is not the primary objective - the primary objective is to
-ensure that \textbf{both} the dissatisfaction and enviromental damage are minimized in order to achieve sustainable tourism. By maximizing the smaller of these two, we ensure that both 
-indices are acceptable, not just one index becoming more important and completely outweighing the other.
+We optimize the sustainability indices by using maximin - maximizing the minimum index. Maximin is used as the total sustainability is not the primary objective - the primary objective is to
+ensure that \textbf{both} the dissatisfaction and environmental damage are minimized in order to achieve sustainable tourism. By maximizing the smaller of these two, we ensure that both indices are acceptable, not just one index becoming more important and completely outweighing the other.
 
 \qquad After optimizing for the optimal number of tourists to maximize the minimum index, we then use the secondary model to calculate what changes the government can make to achieve said optimal number, by creating 
 a cap on the number of daily visitors and additional fees to economically discourage tourism via taxes and visitor fees.
 
 
-\subsubsection{Secondary Model}
+\subsection{Secondary Model}
 
 \qquad In the secondary model, we calculate what the government should do in order to achieve the optimal number of tourists for sustainability by deriving a general formula.
 In the process, revenue is also optimized for this specific number of tourists. It's important to note that this model is another optimization on top of
 the primary model, so sustainability is always optimized first before using the secondary model. The emphasis is placed on sustainability, not revenue, but revenue is also something that needs to be optimized.
 
+\qquad After finding the optimal number of tourists, we set a daily limit on tourism that is equal to the optimal $N$. This ensures that the number of tourists we let in will never exceed the optimal $N$ and cause excessive environmental damage. Since we want to decrease the number of daily tourists, there will always be more tourists that \textbf{wanted} to enter Juneau than the limit. 
+
+\qquad After setting the limit, we want to maximize the revenue. We can raise or decrease the price of entering Juneau via $F$, additional visitor fees to discourage people from entering by making it more expensive. Further detail is modeled in section 3.1.3: Submodels. After finding $N$, we optimize $F$ to have the number of people who want to go to Juneau be equal to the number of people we will let in. This is good as not only will revenue be maximized, all tourists who want to enter Juneau can enter Juneau. 
+
+\qquad By using the primary and secondary models together, we create large profits for the government of Juneau without compromising on creating a tourism industry that is sustainable.
 
 
-\subsubsection{Submodels}
 
-\qquad Specifically for local dissatisfaction, a more complex model was used as the relationship between 
+\subsection{Submodels}
 
-\qquad In order to model how tourism decreases as prices increase, 
+\qquad Specifically for local dissatisfaction, a more complex model was used as the relationship between the number of tourists and the dissatisfaction of the locals is more nuanced than a linear model. After looking at the data, a quadratic model was decided on with the equation
+which was computed with quadratic regression.
 
+\qquad In order to model how tourism decreases as prices increase, we use price elasticity in order to compute how much tourism decreases for every increase in price. Given that the price elasticity of tourism averages to around -1.545, that means that for every 1\% increase in price, tourism decreases by 1.545\%. With this knowledge, and the fact that the average tourist spends \$232 in Juneau per day, and \$400 to travel to Juneau, we can create a general equation.
+% $\text{Percent Decrease in Tourism} = (N-4383)/4383$\\
+% $\text{Price Percent Increase} = \frac{\text{Percent Decrease in Tourism}}{\text{Elasticity}}$\\
+% $\text{Absolute Price Increase} = \text{Price Percent Increase}*\text{Price Per Person}$\\
+
+Substituting in the nominal values:
+
+$F = \frac{((N-4383)/4383)}{4383}{-1.545} * (232+400)$
+
+\qquad The above formula models the additional fees that Juneau should charge to have a certain amount of tourists. After finding the optimal number of tourists, we can use this formula to find the optimal additional fees to charge.
+
+\subsection{Model Implementation}
+
+
+\qquad All of the indexes and primary operations of the model can be simplified to a system of equations extremely easily. The primary model is centered around 
+the indexes $S$ and $E$, the satisfaction and environmental indices. For both of these, they are equations that have a single independent variable: $N$, the number of tourists.
+Then, the primary model iteratively searches all values of $N$ and finds the best $N$ such that the minimum of the two indices is maximized. Since the equations are relatively simple, computing all of the possibilities is fast enough to calculate the optimal number of tourists to allow in. Using an optimization algorithm may cause issues as the model grows, as the functions may not cause issues with other optimization algorithms such as gradient descent if it gets stuck in a local maximum. 
+Using this iterative method is simple, but ensures that all possibilities are accounted for. After identifying the optimal $N$, the secondary model then calculates the optimal additional fees to charge using the following equation:
+
+
+\qquad The following equations are the central equations used in the model. The primary model optimizes for $N$, and the secondary model calculates what additional fees to charge using $N$.\\
+\textbf{\it{Primary Model}}\\
+S = ($\civSatis$ + $\money$) \\
+E = 1+ (-$\water$ + -$\trash$ + -$\pollution$)/3 \\
+\textbf{\it{Secondary Model}}\\
+$F = \frac{((N-4383)/4383)}{4383}{-1.545} * (232+400)$
+
+After finding $F$, the government of Juneau can then set the additional fees to charge to maximize revenue and ensure that the number of tourists entering Juneau is sustainable.
 
 
 \end{document}
