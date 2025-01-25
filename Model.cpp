@@ -54,7 +54,7 @@ return (WATER_USAGE_PER_CAPITA*nTourists+(JUNEAU_POP*CIV_WATER_PER_CAPITA))/(MAX
  * TO DO: Add equation
  */
 double civSatisfaction(int nTourists) {
-return 0.0;
+return max((-3.42e-6 * pow(nTourists,2)+ 0.0206* nTourists + 1.2992)*0.01,0.00);
 }
 
 double bestIndex=-10.0;
@@ -62,11 +62,11 @@ double bestTourists=0;
 int main() {
 
 //Main Loop until 30,000 tourists
-for (int i=0;i<=4383;i++) {
+for (int i=0;i<=AVG_TOURISTS;i++) {
 double profit = optimize(i);
-double enviromentalIndex = 3 + (-pollutionNorm(i)) + (-wasteNorm(i)) + (-waterNorm(i));
-double satisfactionIndex = (i/AVG_TOURISTS) + civSatisfaction(i);
-double minimumIndex = min(enviromentalIndex/3.0,satisfactionIndex/2.0);
+double enviromentalIndex = 1 + ((-pollutionNorm(i)) + (-wasteNorm(i)) + (-waterNorm(i)))/3.0;
+double satisfactionIndex = (i/AVG_TOURISTS) - civSatisfaction(i);
+double minimumIndex = min(enviromentalIndex,satisfactionIndex/2 + 0.5);
 if (minimumIndex>bestIndex) {
 bestIndex=minimumIndex;
 cout << enviromentalIndex << " " << satisfactionIndex << endl;
