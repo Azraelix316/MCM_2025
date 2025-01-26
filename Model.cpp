@@ -28,7 +28,7 @@ double optimize(int nTourists) {
 const double AIR_POLLUTION_PER_CAPITA=421.3;
 //4.9 lbs  per person per day = 2.2226
 const double WASTE_PER_CAPITA=2.2226;
-const double WATER_USAGE_PER_CAPITA=400;
+const double WATER_USAGE_PER_CAPITA=300;
 const double MAX_WASTE=74600;
 //12445000 L is the max water usage
 //30,000 is Juneau's population
